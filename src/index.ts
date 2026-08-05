@@ -61,6 +61,12 @@ export {
   canResolveToken,
   MAINNET_TOKENS,
   getMainnetTokensMap,
+  // Payment policy — which registry tokens an app may accept as payment.
+  // Advisory: the SDK never enforces these, consumers filter on them.
+  isPayableToken,
+  getPayableTokens,
+  getNonPayableTokens,
+  getNonPayableTokenAddresses,
 } from "./tokens/index.js";
 
 // Chain configuration
