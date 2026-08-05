@@ -76,6 +76,16 @@ export const MAINNET_TOKENS: TokenInfo[] = [
     address: "0x04619e9ce4109590219c5263787050726be63382148538f3f936c22aa87d2fc2",
     decimals: 18,
   },
+  {
+    symbol: "CASH",
+    name: "Cash",
+    address: "0x0498edfaf50ca5855666a700c25dd629d577eb9afccdf3b5977aec79aee55ada",
+    decimals: 18,
+    // Swappable and quotable like any other token — but Provable Games apps
+    // must not take it as payment. Registered so its symbol and decimals
+    // still resolve for amounts already denominated in CASH.
+    payable: false,
+  },
 ];
 
 /**

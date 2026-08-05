@@ -338,7 +338,38 @@ const quote = await client.getQuote({
 
 ### Built-in Tokens
 
-ETH, STRK, USDC, USDC.e, USDT, DAI, WBTC, LORDS, wstETH, EKUBO, ZEND, NSTR
+ETH, STRK, USDC, USDC.e, USDT, DAI, WBTC, LORDS, wstETH, EKUBO, ZEND, NSTR, CASH
+
+### Payment Policy
+
+Ekubo routes a swap for anything with liquidity. Whether an *app* accepts a
+token as payment is a separate question — and one that apps sharing this
+registry should answer the same way rather than each keeping its own deny
+list. A token marked `payable: false` carries that answer.
+
+The flag is **advisory**: the SDK never enforces it. Swaps, quotes and
+resolution all work normally on a non-payable token, which is the point — an
+amount already denominated in it keeps rendering its symbol and decimals.
+
+```typescript
+import {
+  isPayableToken,
+  getPayableTokens,
+  getNonPayableTokenAddresses,
+} from '@provable-games/ekubo-sdk';
+
+isPayableToken('CASH');        // false
+isPayableToken('STRK');        // true
+isPayableToken('0x0498ed…');   // false — symbol or address, any padding/case
+isPayableToken('DOGE');        // true — a deny list, not an allowlist
+
+// Build a "pay with" picker from the payable subset...
+getPayableTokens();
+// ...or filter your own list by address
+myTokens.filter((t) => isPayableToken(t.address));
+```
+
+Currently non-payable: **CASH**.
 
 ## Protocol Statistics
 
@@ -492,6 +523,10 @@ try {
 | `generateSwapCalls(params)` | Generate swap calls |
 | `prepareSwapCalls(params)` | Generate calls with approval |
 | `resolveToken(identifier, registry?)` | Resolve token identifier |
+| `isPayableToken(identifier, registry?)` | Whether an app may accept the token as payment |
+| `getPayableTokens(registry?)` | Registry tokens that may be accepted as payment |
+| `getNonPayableTokens(registry?)` | Registry tokens that may not |
+| `getNonPayableTokenAddresses(registry?)` | Their normalized addresses |
 
 ### React Hooks
 
